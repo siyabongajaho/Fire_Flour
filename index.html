@@ -5,6 +5,7 @@
 <title>Fire&amp;Flour Valentine’s Braai Buffet – Reserve your table</title>
 <meta name="claude:search" content="Table booking page for Fire&Flour’s Valentine’s Event braai buffet on 27 February 2027 in Pretoria. Guests pick a VIP table (R600 per person) or a standard table (R300 per person), read the buffet menu and send the reservation to WhatsApp. Romantic wine-red and gold design with light and dark modes, like a restaurant reservation page.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -132,6 +133,12 @@ footer p{margin:6px 0;color:var(--muted)}
 .bump{animation:bump .4s}
 .gingham{animation:gl 3s linear infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fall,.rise{display:none}}
+select{display:block;width:100%;margin-top:4px;padding:11px 13px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+dialog{border:1px solid var(--gold);border-radius:20px;background:var(--card);color:var(--ink);padding:18px;width:min(92vw,380px);text-align:center;animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+dialog::backdrop{background:rgba(20,3,8,.74);backdrop-filter:blur(4px)}
+dialog img{display:block;max-width:100%;max-height:56vh;max-height:56svh;width:auto;height:auto;margin:0 auto 10px;border-radius:12px}
+dialog .cta{display:block;width:100%;text-align:center;margin-top:10px}
+.ghost{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -156,6 +163,17 @@ footer p{margin:6px 0;color:var(--muted)}
 </header>
 
 <main>
+<section id="host" class="wrap" hidden style="padding-bottom:0">
+  <h2>Host desk</h2>
+  <p class="lead">Confirmed a booking? Create the guest’s QR pass, then share it straight into their WhatsApp chat.</p>
+  <div class="panel" style="max-width:460px;margin:auto">
+    <label>Guest full name<input id="hn" placeholder="First and last name"></label>
+    <label>Table<select id="ht"></select></label>
+    <label>Guests<input id="hg" type="number" min="1" max="8" value="2" inputmode="numeric"></label>
+    <button class="cta" id="hgo" type="button">Create QR pass</button>
+    <p id="hm" role="status" style="color:var(--rose);text-align:center;margin:10px 0 0"></p>
+  </div>
+</section>
 <section id="book" class="wrap">
   <h2>Choose your table</h2>
   <p class="lead">Tap a table, tell us who’s joining, and your reservation goes straight to our WhatsApp.</p>
@@ -170,13 +188,13 @@ footer p{margin:6px 0;color:var(--muted)}
     <div class="panel">
       <h3>Your reservation</h3>
       <p class="sel" id="sel">Pick a table to begin</p>
-      <label>Your name<input id="name" autocomplete="name" placeholder="Full name"></label>
+      <label>Your full name<input id="name" autocomplete="name" placeholder="First and last name"></label>
       <div class="row"><span>Guests</span><div class="step"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="gn" aria-live="polite">2</output><button type="button" id="plus" aria-label="More guests">+</button></div></div>
       <label>Dietary needs or a special note<textarea id="note" rows="2" placeholder="Anniversary, allergies, sitting with friends"></textarea></label>
       <div class="total"><span id="calc">No table chosen</span><strong id="sum">R0</strong></div>
       <a class="cta" id="send" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
       <p id="msg" role="status"></p>
-      <p class="fine">Your table is confirmed once we reply on WhatsApp.</p>
+      <p class="fine">Your QR pass appears after you send. Your table is confirmed once we reply on WhatsApp.</p>
     </div>
   </div>
 </section>
@@ -186,6 +204,13 @@ footer p{margin:6px 0;color:var(--muted)}
   <div class="cats" id="cats"></div>
 </div></section>
 </main>
+<dialog id="passd" aria-label="Your QR pass">
+  <img id="qimg" alt="QR code with your full name and table number">
+  <p class="fine">Show this at the door. Press and hold the QR to save it.</p>
+  <p id="pmsg" class="fine" role="status"></p>
+  <button class="cta" id="psh" type="button">Share on WhatsApp</button>
+  <button class="ghost" id="pcl" type="button">Close</button>
+</dialog>
 
 <footer>
   <div class="gingham"></div>
@@ -237,11 +262,56 @@ $("#minus").onclick=()=>{guests--;update()};
 $("#plus").onclick=()=>{guests++;update()};
 $("#name").oninput=$("#note").oninput=()=>{$("#msg").textContent="";update()};
 $("#send").onclick=e=>{
-  const msg=!sel?"Choose a table on the plan first.":!$("#name").value.trim()?"Add your name so we know who to look out for.":"";
+  const nm=$("#name").value.trim().replace(/\s+/g," "), msg=!sel?"Choose a table on the plan first.":nm.split(" ").length<2?"Please enter your full name, first and last, for your QR pass.":"";
   $("#msg").textContent=msg||"Opening WhatsApp…";
-  if(msg)e.preventDefault();
+  if(msg){e.preventDefault();return}
+  showPass(nm,`${T[sel.k].name} ${sel.i}`,guests);
 };
 
+let pc;
+function showPass(name,label,n){
+  const dg=$("#passd");
+  try{
+    const text=`Fire&Flour Valentine's Braai Buffet\nName: ${name}\nTable: ${label}\nGuests: ${n}\n27 Feb 2027, Pretoria`;
+    qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));
+    const q=qrcode(0,"M");q.addData(text);q.make();
+    const m=q.getModuleCount(),s=Math.floor(420/m),W=520,H=740,qs=m*s,ox=(W-qs)/2,oy=140,F='"Cormorant Garamond",Georgia,serif';
+    pc=document.createElement("canvas");pc.width=W;pc.height=H;const x=pc.getContext("2d");
+    x.fillStyle="#fff9f6";x.fillRect(0,0,W,H);
+    x.strokeStyle="#8f6218";x.lineWidth=3;x.strokeRect(14,14,W-28,H-28);x.lineWidth=1;x.strokeRect(24,24,W-48,H-48);
+    x.textAlign="center";
+    x.fillStyle="#3b0f19";x.font=`600 36px ${F}`;x.fillText("Fire&Flour",W/2,84);
+    x.fillStyle="#8f6218";x.font=`italic 22px ${F}`;x.fillText("Valentine’s Braai Buffet",W/2,116);
+    x.fillStyle="#fff";x.fillRect(ox-14,oy-14,qs+28,qs+28);
+    x.fillStyle="#3b0f19";
+    for(let r=0;r<m;r++)for(let c=0;c<m;c++)if(q.isDark(r,c))x.fillRect(ox+c*s,oy+r*s,s,s);
+    let fs=36;do{x.font=`600 ${fs--}px ${F}`}while(x.measureText(name).width>W-100&&fs>16);
+    x.fillText(name,W/2,oy+qs+62);
+    x.fillStyle="#b3122c";x.font=`600 28px ${F}`;x.fillText(`${label}, ${n} ${n>1?"guests":"guest"}`,W/2,oy+qs+104);
+    x.fillStyle="#8f6218";x.font=`italic 22px ${F}`;x.fillText("Saturday 27 February 2027, Pretoria",W/2,oy+qs+144);
+    $("#qimg").src=pc.toDataURL("image/png");$("#pmsg").textContent="";
+  }catch(err){$("#qimg").removeAttribute("src");$("#pmsg").textContent="We couldn’t draw the QR just now. Please try again in a moment."}
+  if(!dg.open)dg.showModal();
+}
+$("#psh").onclick=async()=>{
+  try{
+    const b=await new Promise(r=>pc.toBlob(r,"image/png")),f=new File([b],"FireFlour-QR-pass.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Fire&Flour QR pass",text:"Valentine’s Braai Buffet pass"});return}
+  }catch(err){if(err&&err.name==="AbortError")return}
+  $("#pmsg").textContent="Press and hold the QR, tap Save image, then attach it in WhatsApp.";
+};
+$("#pcl").onclick=()=>$("#passd").close();
+$("#passd").onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+const hs=$("#host"),ht=$("#ht");
+for(const k in T)for(let i=1;i<=T[k].n;i++)ht.add(new Option(`${T[k].name} ${i}`,k+i));
+function route(){hs.hidden=location.hash!=="#host";if(!hs.hidden)hs.scrollIntoView()}
+addEventListener("hashchange",route);route();
+$("#hgo").onclick=()=>{
+  const nm=$("#hn").value.trim().replace(/\s+/g," ");
+  if(nm.split(" ").length<2){$("#hm").textContent="Enter the guest’s full name, first and last.";return}
+  $("#hm").textContent="";
+  showPass(nm,ht.selectedOptions[0].text,Math.min(Math.max(+$("#hg").value||1,1),8));
+};
 const root=document.documentElement, mq=matchMedia("(prefers-color-scheme: dark)"), tb=$("#theme");
 function label(){const d=(root.dataset.theme||(mq.matches?"dark":"light"))==="dark";tb.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")}
 try{const s=localStorage.getItem("ff-theme");if(s)root.dataset.theme=s}catch(e){}
