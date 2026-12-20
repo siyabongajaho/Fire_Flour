@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fire&amp;Flour Valentine’s Braai Buffet – Reserve your table</title>
+<meta name="claude:search" content="Table booking page for Fire&Flour’s Valentine’s Event braai buffet on 27 February 2027 in Pretoria. Guests pick a VIP table (R600 per person) or a standard table (R300 per person), read the buffet menu and send the reservation to WhatsApp. Romantic wine-red and gold design with light and dark modes, like a restaurant reservation page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf0ec;--bg2:#f4dfd9;--card:#fff9f6;--ink:#3b0f19;--muted:#7b4c54;--rose:#b3122c;--btn:#b3122c;--gold:#8f6218;--line:rgba(143,98,24,.38);--glow:rgba(179,18,44,.22);--plank:rgba(179,18,44,.045);--taken:#e3d2ce;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15050a;--bg2:#210912;--card:#2a0c16;--ink:#f8eadf;--muted:#cfaea8;--rose:#ff5a73;--btn:#c8102e;--gold:#e6c07f;--line:rgba(230,192,127,.3);--glow:rgba(224,52,79,.4);--plank:rgba(230,192,127,.045);--taken:#3a1a22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15050a;--bg2:#210912;--card:#2a0c16;--ink:#f8eadf;--muted:#cfaea8;--rose:#ff5a73;--btn:#c8102e;--gold:#e6c07f;--line:rgba(230,192,127,.3);--glow:rgba(224,52,79,.4);--plank:rgba(230,192,127,.045);--taken:#3a1a22;color-scheme:dark}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 "Cormorant Garamond",Georgia,serif;transition:background .3s,color .3s}
+h1,h2,.script{font-family:"Great Vibes","Snell Roundhand",cursive;font-weight:400;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:56px 20px 72px;background:radial-gradient(ellipse 70% 50% at 50% 18%,var(--glow),transparent 70%),repeating-linear-gradient(90deg,var(--plank) 0 1px,transparent 1px 76px),var(--bg2)}
+.petal{position:absolute;width:30px;height:46px;background:var(--btn);border-radius:70% 0 70% 0;opacity:.75;transform:rotate(var(--r))}
+.theme{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);display:grid;place-items:center;cursor:pointer}
+.theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.theme .sun{display:none}
+:root[data-theme="dark"] .theme .sun{display:block}:root[data-theme="dark"] .theme .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:block}:root:not([data-theme="light"]) .theme .moon{display:none}}
+.flame{width:104px;height:auto;filter:drop-shadow(0 0 18px var(--glow))}
+.flame .f{transform-origin:50% 100%;transform-box:fill-box;animation:flick 2.6s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(1.04,1.09) skewX(-2deg)}}
+@media (prefers-reduced-motion:reduce){.flame .f{animation:none}html{scroll-behavior:auto}}
+.brand{font-size:2rem;font-weight:600;letter-spacing:.04em;margin:6px 0 0}
+.tag{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 26px}
+h1{font-size:clamp(3.6rem,17vw,7.4rem);line-height:1;color:var(--ink);text-shadow:0 0 38px var(--glow)}
+.sub{font-size:1.15rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin:12px 0 28px;padding-left:.5em}
+.when{display:flex;gap:6px 28px;justify-content:center;flex-wrap:wrap;font-size:1.3rem;margin:0}
+.when span{font-style:italic;color:var(--muted)}
+#count{color:var(--rose);font-style:italic;margin:6px 0 28px}
+.cta{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font:600 1.1rem "Cormorant Garamond",serif;letter-spacing:.06em;padding:14px 34px;border-radius:40px;border:1px solid var(--gold);box-shadow:0 8px 28px -8px var(--glow);cursor:pointer;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.wrap{max-width:1040px;margin:auto;padding:72px 20px}
+h2{font-size:clamp(2.8rem,10vw,4.2rem);text-align:center;line-height:1.1}
+.lead{text-align:center;color:var(--muted);max-width:34em;margin:8px auto 32px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:0 auto 36px}
+.tier{border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:14px 12px;text-align:center;font-size:.95rem;line-height:1.3;color:var(--muted)}
+.tier.vip{border-color:var(--gold);background:linear-gradient(160deg,var(--card),transparent)}
+.tier b{display:block;font:400 2.2rem "Great Vibes",cursive;color:var(--gold);line-height:1.2}
+.layout{display:grid;gap:28px}
+@media (min-width:880px){.layout{grid-template-columns:1.15fr .85fr;align-items:start}.panel{position:sticky;top:20px}}
+.plan{border:1px solid var(--line);border-radius:18px;padding:22px 18px;background:var(--card)}
+.buffet{text-align:center;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);border-top:2px solid var(--gold);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:22px}
+.plan h3{font-size:1.15rem;font-weight:600;margin:22px 0 14px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 12px;justify-items:center}
+.tbl{position:relative;width:min(100%,82px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--gold);background:var(--bg);color:var(--ink);font:600 1.25rem/1 "Cormorant Garamond",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s;margin:8px}
+.tbl small{font:italic 400 .72rem/1 "Cormorant Garamond",serif;color:var(--muted)}
+.tbl::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:4px dotted var(--line);pointer-events:none}
+.tbl.vip{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
+.tbl:hover:not(:disabled){transform:scale(1.06)}
+.tbl[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:#fff;box-shadow:0 0 26px 4px var(--glow)}
+.tbl[aria-pressed="true"] small{color:#ffd9de}
+.tbl:disabled{background:var(--taken);border-style:dashed;color:var(--muted);cursor:not-allowed;opacity:.7}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:.9rem;color:var(--muted);margin:24px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold);margin-right:6px;vertical-align:-1px}
+.legend .s{background:var(--btn);border-color:var(--btn)}.legend .t{background:var(--taken);border-style:dashed}
+.panel{border:1px solid var(--gold);border-radius:18px;padding:24px 20px;background:var(--card)}
+.panel h3{font:400 2.2rem "Great Vibes",cursive;margin:0 0 4px;line-height:1.2}
+.sel{color:var(--rose);font-style:italic;margin:0 0 16px}
+label,.row>span{display:block;font-size:.95rem;color:var(--muted);margin-bottom:14px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:11px 13px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.row>span{margin:0}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1.4rem;line-height:1;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:1.5em;text-align:center;font-size:1.5rem;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:14px 0;margin-top:6px;color:var(--muted)}
+.total strong{font:400 2.4rem "Great Vibes",cursive;color:var(--gold);line-height:1}
+.panel .cta{display:block;text-align:center;width:100%}
+#msg{color:var(--rose);min-height:1.4em;margin:10px 0 0;text-align:center;font-size:.95rem}
+.fine{font-size:.88rem;color:var(--muted);text-align:center;margin:6px 0 0;font-style:italic}
+.menu{background:var(--bg2)}
+.cats{display:grid;gap:30px 48px;margin-top:40px}
+@media (min-width:760px){.cats{grid-template-columns:1fr 1fr}}
+.cat h3{display:inline-block;background:var(--btn);color:#fff;font:600 1rem "Cormorant Garamond",serif;letter-spacing:.28em;text-transform:uppercase;padding:7px 30px 7px 22px;margin:0 0 14px;clip-path:polygon(0 8%,4% 0,97% 6%,100% 40%,96% 100%,3% 92%)}
+.cat p{margin:0 0 14px;line-height:1.35}.cat b{display:block;font-size:1.2rem}.cat em{color:var(--muted);font-size:1rem}
+footer{text-align:center;padding:0 20px 36px}
+.gingham{height:16px;margin-bottom:44px;background:conic-gradient(var(--btn) 25%,transparent 0 50%,var(--btn) 0 75%,transparent 0) 0 0/16px 16px;opacity:.55}
+footer .script{font-size:2.8rem;color:var(--gold)}
+footer p{margin:6px 0;color:var(--muted)}
+/* one compact frame: every table visible at once */
+#book{padding-top:44px;padding-bottom:56px}
+.lead{margin:6px auto 22px}
+.plan{padding:14px 12px 12px}
+.buffet{padding:5px 0;margin-bottom:6px;font-size:.78rem}
+.plan h3{display:flex;justify-content:space-between;align-items:baseline;font-size:1rem;margin:10px 4px 4px}
+.plan h3 span{font:400 1.55rem/1 "Great Vibes",cursive}
+.grid{gap:6px 4px}
+#vip{padding:4px 0;border-radius:14px;background:radial-gradient(ellipse at 50% 100%,var(--glow),transparent 75%)}
+.tbl{width:54px;width:min(54px,9svh);margin:6px;font-size:1rem}
+.tbl small{font-size:.6rem}
+.tbl::after{inset:-6px;border-width:3px}
+.legend{margin:8px 0 0;gap:14px;font-size:.82rem}
+@media(min-width:420px){.tbl{width:60px;width:min(60px,9svh)}}
+@media(min-width:880px){.tbl{width:72px}}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes write{from{clip-path:inset(-30% 100% -30% -5%)}to{clip-path:inset(-30% -5% -30% -5%)}}
+@keyframes fall{from{transform:translate(0,-60px) rotate(0)}50%{transform:translate(var(--x),calc(var(--h)*.5)) rotate(200deg) rotateY(160deg)}to{transform:translate(calc(var(--x)*-1),var(--h)) rotate(400deg)}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.9}to{opacity:0;transform:translate(var(--x),-90px) scale(1.2)}}
+@keyframes glow{from{filter:drop-shadow(0 0 10px var(--glow))}to{filter:drop-shadow(0 0 32px var(--glow))}}
+@keyframes sway{to{transform:rotate(calc(var(--r) + 14deg)) translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.09)}28%{transform:scale(1)}42%{transform:scale(1.07)}}
+@keyframes bump{40%{transform:scale(1.3)}}
+@keyframes sheen{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+@keyframes gl{to{background-position:32px 0}}
+.hero>p,.hero>h1,.hero>.flame,.hero>.cta{position:relative;z-index:1}
+.hero>p{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero>p:nth-of-type(1){animation-delay:.4s}.hero>p:nth-of-type(2){animation-delay:.55s}.hero>p:nth-of-type(3){animation-delay:1.9s}.hero>p:nth-of-type(4){animation-delay:2.1s}.hero>p:nth-of-type(5){animation-delay:2.3s}
+.hero>h1{animation:write 1.5s .7s cubic-bezier(.5,0,.2,1) backwards}
+.hero>.cta{animation:up .9s 2.5s cubic-bezier(.2,.7,.2,1) backwards}
+.flame{animation:glow 2.6s ease-in-out infinite alternate,up 1s backwards}
+.hero .petal{animation:sway 6s ease-in-out infinite alternate}
+.fall{position:absolute;top:0;left:0;z-index:0;width:calc(22px*var(--s));height:calc(34px*var(--s));background:linear-gradient(135deg,var(--btn),var(--rose));border-radius:70% 0 70% 0;opacity:.6;pointer-events:none;animation:fall linear infinite}
+.rise{position:absolute;left:50%;top:96px;z-index:1;color:var(--rose);opacity:0;pointer-events:none;animation:rise 6s ease-out infinite}
+.cta{position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-130%);animation:sheen 4.5s 2.5s infinite}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.vis{opacity:1;transform:none}
+.cat:nth-child(even){transition-delay:.15s}
+.plan.vis .tbl:not(.ready){animation:pop .55s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*70ms)}
+.plan .tbl[aria-pressed="true"]{animation:beat 1.8s ease-in-out infinite}
+.bump{animation:bump .4s}
+.gingham{animation:gl 3s linear infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fall,.rise{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="petal" style="top:5%;left:6%;--r:-30deg"></span><span class="petal" style="top:22%;right:5%;--r:40deg;width:22px;height:34px"></span><span class="petal" style="bottom:12%;left:12%;--r:70deg;width:20px;height:30px"></span><span class="petal" style="bottom:20%;right:10%;--r:-60deg"></span>
+  <button class="theme" id="theme" type="button" aria-label="Switch theme">
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+  </button>
+  <svg class="flame" viewBox="0 0 120 134" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b3122c"/><stop offset="1" stop-color="#ff5a73"/></linearGradient><linearGradient id="g2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e6a23c"/><stop offset="1" stop-color="#ffe3a8"/></linearGradient></defs>
+    <path d="M60 130C20 100 6 72 6 52 6 34 20 22 35 22c11 0 21 7 25 16 4-9 14-16 25-16 15 0 29 12 29 30 0 20-14 48-54 78z" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    <g transform="translate(36 38)"><path class="f" fill="url(#g1)" d="M24 0C28 14 44 24 44 44c0 15-9 26-20 26S4 59 4 44c0-9 6-14 8-22 3 6 6 8 9 6-1-10 0-20 3-28z"/><path class="f" fill="url(#g2)" d="M24 34c3 8 10 12 10 20 0 7-4 12-10 12s-10-5-10-12c0-7 7-11 10-20z"/></g>
+  </svg>
+  <p class="brand">Fire&amp;Flour</p>
+  <p class="tag">Events • Catering • Good Food</p>
+  <h1>Valentine’s Event</h1>
+  <p class="sub">Braai Buffet</p>
+  <p class="when"><b>Saturday 27 February 2027</b><span>Pretoria</span></p>
+  <p id="count"></p>
+  <a class="cta" href="#book">Reserve your table</a>
+</header>
+
+<main>
+<section id="book" class="wrap">
+  <h2>Choose your table</h2>
+  <p class="lead">Tap a table, tell us who’s joining, and your reservation goes straight to our WhatsApp.</p>
+  
+  <div class="layout">
+    <div class="plan">
+      <div class="buffet">Braai &amp; buffet</div>
+      <h3>VIP tables<span>R600 per person</span></h3><div class="grid" id="vip"></div>
+      <h3>Standard tables<span>R300 per person</span></h3><div class="grid" id="std"></div>
+      <p class="legend"><span><i></i>Available</span><span><i class="s"></i>Your choice</span><span><i class="t"></i>Booked</span></p>
+    </div>
+    <div class="panel">
+      <h3>Your reservation</h3>
+      <p class="sel" id="sel">Pick a table to begin</p>
+      <label>Your name<input id="name" autocomplete="name" placeholder="Full name"></label>
+      <div class="row"><span>Guests</span><div class="step"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="gn" aria-live="polite">2</output><button type="button" id="plus" aria-label="More guests">+</button></div></div>
+      <label>Dietary needs or a special note<textarea id="note" rows="2" placeholder="Anniversary, allergies, sitting with friends"></textarea></label>
+      <div class="total"><span id="calc">No table chosen</span><strong id="sum">R0</strong></div>
+      <a class="cta" id="send" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <p id="msg" role="status"></p>
+      <p class="fine">Your table is confirmed once we reply on WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu"><div class="wrap">
+  <h2>The braai buffet</h2>
+  <div class="cats" id="cats"></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="gingham"></div>
+  <p class="script">Love • Food • Good Vibes</p>
+  <p><b>Fire&amp;Flour</b> Events • Catering • Good Food</p>
+  <p>Pretoria, 27 February 2027</p>
+</footer>
+
+<script>
+const WA="27733135216", EVENT=new Date(2027,1,27);
+const T={vip:{name:"VIP table",price:600,seats:6,n:4},std:{name:"Table",price:300,seats:8,n:8}};
+const BOOKED=[]; /* tables already taken, e.g. ["vip2","std5"] */
+const MENU=[["Starches",[["Herb-Infused Garlic Dinner Rolls","Soft rolls brushed with garlic butter and fresh herbs"],["Classic Creamy Braai Pap","Traditional stone-ground maize porridge"],["Creamy Potato Salad","Tender potatoes with spring onion, boiled egg and mustard-mayo dressing"],["Aromat Butter-Glazed Corn Riblets","Char-grilled corn segments tossed in melted butter and Aromat seasoning"]]],
+["Meats",[["Traditional Boerewors","South African beef sausage seasoned with coriander and black pepper, flame-grilled"],["Char-Grilled Sliced Beef","Seasoned and slow-roasted beef, finished on the grill"],["Spiced Chicken Drumsticks","Bone-in drumsticks marinated in smoky paprika and herbs"]]],
+["Sides & Relishes",[["Tomato & Onion Gravy","Rich, slow-simmered tomato and onion sauce"],["Chakalaka","Spicy South African vegetable relish"]]],
+["Salads",[["Mediterranean Greek Salad","Cucumber, cherry tomato, red onion, Kalamata olives and feta with herb vinaigrette"]]]];
+const $=s=>document.querySelector(s), R=n=>"R"+n.toLocaleString("en-ZA");
+let sel=null, guests=2;
+function bump(el,v){if(el.textContent!==v){el.textContent=v;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}
+
+$("#cats").innerHTML=MENU.map(([c,i])=>`<div class="cat"><h3>${c.replace("&","&amp;")}</h3>${i.map(([n,d])=>`<p><b>${n.replace("&","&amp;")}</b><em>${d}</em></p>`).join("")}</div>`).join("");
+
+let c=0;for(const k in T){
+  const g=$("#"+k);
+  for(let i=1;i<=T[k].n;i++){
+    const id=k+i, b=document.createElement("button");b.style.setProperty("--i",c++);b.addEventListener("animationend",e=>{if(e.animationName==="pop")b.classList.add("ready")});
+    b.type="button"; b.className="tbl "+k; b.dataset.id=id; b.disabled=BOOKED.includes(id);
+    b.setAttribute("aria-label",`${T[k].name} ${i}, seats ${T[k].seats}${b.disabled?", booked":""}`);
+    b.innerHTML=`${i}<small>${b.disabled?"booked":T[k].seats+" seats"}</small>`;
+    b.onclick=()=>{sel={k,i,id};guests=Math.min(guests,T[k].seats);update()};
+    g.append(b);
+  }
+}
+
+function update(){
+  document.querySelectorAll(".tbl").forEach(b=>b.setAttribute("aria-pressed",String(sel&&b.dataset.id===sel.id)));
+  bump($("#gn"),String(guests)); $("#minus").disabled=guests<=1;
+  const name=$("#name").value.trim(), note=$("#note").value.trim();
+  if(!sel){$("#sel").textContent="Pick a table to begin";$("#calc").textContent="No table chosen";$("#sum").textContent="R0";$("#plus").disabled=false;return}
+  const t=T[sel.k], total=guests*t.price, label=`${t.name} ${sel.i}`;
+  $("#plus").disabled=guests>=t.seats;
+  $("#sel").textContent=`${label}, up to ${t.seats} guests`;
+  $("#calc").textContent=`${guests} ${guests>1?"guests":"guest"} × ${R(t.price)}`;
+  bump($("#sum"),R(total));
+  const m=`Hi Fire&Flour 💕 I’d like to reserve a table for the Valentine’s Braai Buffet on Saturday 27 February 2027 in Pretoria.\n\nName: ${name}\nTable: ${label}\nGuests: ${guests}\nTotal: ${R(total)} (${R(t.price)} per person)${note?"\nNote: "+note:""}\n\nPlease confirm availability.`;
+  $("#send").href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+}
+$("#minus").onclick=()=>{guests--;update()};
+$("#plus").onclick=()=>{guests++;update()};
+$("#name").oninput=$("#note").oninput=()=>{$("#msg").textContent="";update()};
+$("#send").onclick=e=>{
+  const msg=!sel?"Choose a table on the plan first.":!$("#name").value.trim()?"Add your name so we know who to look out for.":"";
+  $("#msg").textContent=msg||"Opening WhatsApp…";
+  if(msg)e.preventDefault();
+};
+
+const root=document.documentElement, mq=matchMedia("(prefers-color-scheme: dark)"), tb=$("#theme");
+function label(){const d=(root.dataset.theme||(mq.matches?"dark":"light"))==="dark";tb.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")}
+try{const s=localStorage.getItem("ff-theme");if(s)root.dataset.theme=s}catch(e){}
+tb.onclick=()=>{const n=(root.dataset.theme||(mq.matches?"dark":"light"))==="dark"?"light":"dark";root.dataset.theme=n;label();try{localStorage.setItem("ff-theme",n)}catch(e){}};
+label();
+
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches, hero=$(".hero");
+if(!calm){
+  const H=hero.offsetHeight+80;
+  for(let i=0;i<18;i++){const p=document.createElement("span");p.className="fall";p.style.cssText=`left:${Math.random()*100}%;--s:${(.5+Math.random()*.8).toFixed(2)};--x:${Math.random()*90-45|0}px;--h:${H}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*14}s`;hero.append(p)}
+  for(let i=0;i<7;i++){const h=document.createElement("span");h.className="rise";h.textContent="♥";h.style.cssText=`--x:${Math.random()*150-75|0}px;font-size:${12+Math.random()*14|0}px;animation-delay:${i*.85}s`;hero.append(h)}
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll("#book h2,.lead,.plan,.panel,.menu h2,.cat").forEach(el=>{el.classList.add("rv");io.observe(el)});
+  }
+}
+const d=Math.ceil((EVENT-new Date())/864e5);
+$("#count").textContent=d>1?`${d} days to go`:d===1?"Tomorrow night":d===0?"Tonight":"Thank you for celebrating with us";
+update();
+</script>
+</body>
+</html>
